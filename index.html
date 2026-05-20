@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكابتن عمرو كمال | أطقم ملابس رياضات القتال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   THEME VARIABLES — DARK (default) & LIGHT
+══════════════════════════════════════════ */
+:root {
+  --red:        #cc0010;
+  --red-bright: #e8000f;
+  --red-dark:   #8a0008;
+  --gold:       #c9a84c;
+  --gold-light: #e8c96a;
+  --font-ar:    'Cairo', sans-serif;
+  --font-en:    'Oswald', sans-serif;
+  --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition: 0.35s var(--ease);
+}
+
+/* ── DARK THEME ── */
+[data-theme="dark"] {
+  --bg:          #090909;
+  --bg-2:        #0f0f0f;
+  --bg-3:        #141414;
+  --surface:     #1a1a1a;
+  --border:      rgba(255,255,255,0.08);
+  --border-2:    rgba(255,255,255,0.14);
+  --text:        #f0f0f0;
+  --text-muted:  rgba(240,240,240,0.5);
+  --text-dim:    rgba(240,240,240,0.25);
+  --shadow:      rgba(0,0,0,0.6);
+  --header-bg:   rgba(9,9,9,0.94);
+  --scroll-bg:   #090909;
+  --hero-grad:   linear-gradient(155deg, #090909 0%, #1c0404 55%, #090909 100%);
+  --section-alt: #0f0f0f;
+  --card-bg:     #141414;
+  --input-bg:    #141414;
+}
+
+/* ── LIGHT THEME ── */
+[data-theme="light"] {
+  --bg:          #f7f5f2;
+  --bg-2:        #eeebe6;
+  --bg-3:        #e8e4de;
+  --surface:     #ffffff;
+  --border:      rgba(0,0,0,0.08);
+  --border-2:    rgba(0,0,0,0.14);
+  --text:        #111111;
+  --text-muted:  rgba(17,17,17,0.55);
+  --text-dim:    rgba(17,17,17,0.3);
+  --shadow:      rgba(0,0,0,0.12);
+  --header-bg:   rgba(247,245,242,0.95);
+  --scroll-bg:   #f7f5f2;
+  --hero-grad:   linear-gradient(155deg, #f0ece6 0%, #f5dbd9 55%, #f0ece6 100%);
+  --section-alt: #eeebe6;
+  --card-bg:     #ffffff;
+  --input-bg:    #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ar);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--scroll-bg); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ══ HEADER ══ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all var(--transition);
+}
+
+header.scrolled {
+  background: var(--header-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(204,0,16,0.2);
+  padding: 11px 28px;
+  box-shadow: 0 4px 40px var(--shadow);
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--text);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.logo em {
+  display: block;
+  font-style: normal;
+  color: var(--red);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-family: var(--font-en);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav a {
+  display: none;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+@media (min-width: 768px) { nav a { display: inline-block; } }
+nav a:hover { color: var(--red); background: rgba(204,0,16,0.07); }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 38px; height: 38px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-2);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+  flex-shrink: 0;
+  color: var(--text);
+}
+.theme-toggle:hover { border-color: var(--red); transform: rotate(20deg); }
+
+.btn-nav {
+  background: var(--red);
+  color: #fff !important;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition);
+  white-space: nowrap;
+  display: inline-flex !important;
+}
+.btn-nav:hover { background: var(--red-bright); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(204,0,16,0.35); }
+
+/* ══ HERO ══ */
+#hero {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  overflow: hidden;
+  padding: 110px 28px 70px;
+  gap: 40px;
+}
+
+@media (min-width: 900px) {
+  #hero { grid-template-columns: 1fr 1fr; padding: 110px 60px 70px; }
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-grad);
+  z-index: 0;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0.4), transparent);
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 55%; height: 140%;
+  background: radial-gradient(ellipse at center, rgba(204,0,16,0.09) 0%, transparent 65%);
+  transform: skewX(-12deg);
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(204,0,16,0.12);
+  border: 1px solid rgba(204,0,16,0.35);
+  color: var(--red-bright);
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 3px;
+  margin-bottom: 22px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--red-bright);
+  border-radius: 50%;
+  animation: blink 1.6s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+
+.hero-label {
+  font-family: var(--font-en);
+  font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  border-right: 3px solid var(--red);
+  padding-right: 14px;
+  display: inline-block;
+}
+
+h1.hero-title {
+  font-weight: 900;
+  font-size: clamp(2.4rem, 8vw, 4.2rem);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+h1.hero-title .red  { color: var(--red); }
+h1.hero-title .gold { color: var(--gold); }
+
+.hero-desc {
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.85;
+  margin-bottom: 36px;
+}
+.hero-desc strong { color: var(--gold); font-weight: 700; }
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+@media (min-width: 460px) { .hero-ctas { flex-direction: row; } }
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--red);
+  color: #fff;
+  padding: 15px 26px;
+  font-family: var(--font-ar);
+  font-size: 1rem; font-weight: 800;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all var(--transition);
+  border: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  flex: 1; min-width: 190px;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.18) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(204,0,16,0.45); }
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border-2);
+  padding: 15px 26px;
+  font-family: var(--font-ar);
+  font-size: 1rem; font-weight: 700;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all var(--transition);
+  flex: 1; min-width: 190px;
+}
+.btn-secondary:hover { border-color: #25d366; color: #25d366; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.18); }
+
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat { }
+.stat-n {
+  font-family: var(--font-en);
+  font-size: 1.75rem; font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+.stat-n span { color: var(--red); }
+.stat-l { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-top: 3px; }
+
+/* Hero image panel */
+.hero-visual {
+  position: relative;
+  z-index: 2;
+  display: none;
+}
+@media (min-width: 900px) { .hero-visual { display: block; } }
+
+.hero-img-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  box-shadow: 0 30px 80px var(--shadow);
+}
+
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+.hero-img-wrap:hover img { transform: scale(1.04); }
+
+.hero-img-badge {
+  position: absolute;
+  bottom: 20px; right: 20px;
+  background: rgba(9,9,9,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(204,0,16,0.4);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.78rem; font-weight: 700;
+  color: #fff;
+  line-height: 1.5;
+}
+.hero-img-badge span { color: var(--gold); font-size: 1rem; display: block; font-family: var(--font-en); }
+
+/* ══ SECTION COMMONS ══ */
+section { padding: 80px 28px; }
+@media (min-width: 768px) { section { padding: 100px 60px; } }
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+.sec-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-en);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 3.5px; text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+.sec-tag::after {
+  content: '';
+  width: 36px; height: 2px;
+  background: rgba(204,0,16,0.35);
+  border-radius: 2px;
+}
+
+.sec-h {
+  font-weight: 900;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  margin-bottom: 14px;
+}
+.sec-h .red  { color: var(--red); }
+.sec-h .gold { color: var(--gold); }
+
+.sec-p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 500px;
+  line-height: 1.85;
+  margin-bottom: 52px;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(204,0,16,0.35), rgba(201,168,76,0.18), transparent);
+  margin: 0 28px;
+}
+
+/* ══ PRODUCTS ══ */
+#products { background: var(--section-alt); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+@media (min-width: 700px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.p-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.p-card:hover {
+  border-color: rgba(204,0,16,0.5);
+  transform: translateY(-7px);
+  box-shadow: 0 22px 55px rgba(204,0,16,0.18);
+}
+.p-card:hover .p-card-glow { opacity: 1; }
+
+.p-card-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(204,0,16,0.1), transparent 65%);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.p-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+  position: relative;
+}
+.p-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+.p-card:hover .p-card-img img { transform: scale(1.07); }
+
+.p-card-img-fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, rgba(204,0,16,0.08), rgba(201,168,76,0.04));
+}
+
+/* red top border line */
+.p-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s;
+  z-index: 2;
+}
+.p-card:hover::before { transform: scaleX(1); }
+
+.p-card-body { padding: 16px 18px 20px; }
+
+.p-sport {
+  font-family: var(--font-en);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 6px;
+}
+.p-name {
+  font-weight: 900; font-size: 1rem;
+  margin-bottom: 7px; line-height: 1.3;
+}
+.p-desc { font-size: 0.77rem; color: var(--text-muted); line-height: 1.65; }
+
+/* ══ PORTFOLIO ══ */
+#portfolio { background: var(--bg); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 600px)  { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px)  { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.g-item {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+}
+.g-item:nth-child(odd)  { aspect-ratio: 3/4; }
+.g-item:nth-child(even) { aspect-ratio: 1; }
+
+.g-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.g-item:hover img { transform: scale(1.1); }
+
+.g-fallback {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--bg-3), var(--surface));
+  transition: transform 0.55s var(--ease);
+}
+.g-item:hover .g-fallback { transform: scale(1.08); }
+
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.35s;
+  display: flex; align-items: flex-end;
+  padding: 16px;
+}
+.g-overlay span {
+  color: #fff; font-size: 0.8rem; font-weight: 700;
+  transform: translateY(8px); transition: transform 0.35s;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+.g-item:hover .g-overlay span { transform: translateY(0); }
+
+/* Lightbox */
+.lb {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.96);
+  z-index: 8000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  backdrop-filter: blur(14px);
+}
+.lb.on { opacity: 1; pointer-events: all; }
+
+.lb-box {
+  position: relative;
+  max-width: min(90vw, 700px);
+  max-height: 85vh;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+}
+.lb-box img {
+  display: block;
+  max-width: 100%; max-height: 80vh;
+  object-fit: contain;
+}
+.lb-fallback {
+  font-size: 9rem;
+  padding: 60px 80px;
+  display: flex; align-items: center; justify-content: center;
+}
+.lb-close {
+  position: absolute; top: 14px; left: 14px;
+  width: 34px; height: 34px;
+  background: var(--red);
+  border: none; border-radius: 50%;
+  color: #fff; font-size: 1.1rem;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.lb-close:hover { background: var(--red-bright); transform: scale(1.12) rotate(90deg); }
+
+/* ══ WHY ══ */
+#why { background: var(--section-alt); }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (min-width: 700px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.w-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 26px 22px;
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.w-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.45s;
+}
+.w-card:hover { transform: translateY(-5px); border-color: rgba(204,0,16,0.3); box-shadow: 0 18px 50px var(--shadow); }
+.w-card:hover::after { transform: scaleX(1); }
+
+.w-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+.w-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; }
+.w-text  { font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ══ HOW IT WORKS ══ */
+#how { background: var(--bg); }
+
+.steps-list {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 580px;
+}
+
+.step-row {
+  display: flex; gap: 20px; align-items: flex-start;
+  position: relative;
+}
+.step-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 18px; top: 46px; bottom: -14px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(204,0,16,0.5), transparent);
+}
+
+.step-n {
+  width: 38px; height: 38px; min-width: 38px;
+  background: var(--red); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-en); font-weight: 700; font-size: 0.95rem;
+  position: relative; z-index: 1;
+  box-shadow: 0 0 0 5px rgba(204,0,16,0.12);
+  color: #fff;
+}
+
+.step-body { padding: 0 0 38px; flex: 1; }
+.step-t { font-weight: 800; font-size: 1.02rem; margin-bottom: 6px; margin-top: 7px; }
+.step-d { font-size: 0.84rem; color: var(--text-muted); line-height: 1.75; }
+
+/* ══ TESTIMONIALS ══ */
+#testimonials { background: var(--section-alt); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 600px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.t-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px;
+  transition: all var(--transition);
+  position: relative;
+}
+.t-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.35); box-shadow: 0 16px 50px var(--shadow); }
+
+.t-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 10px; }
+.t-q { font-size: 2.2rem; color: var(--red); font-family: serif; line-height: 1; margin-bottom: 10px; opacity: 0.65; }
+.t-text { font-size: 0.87rem; color: var(--text-muted); line-height: 1.82; margin-bottom: 20px; }
+
+.t-author {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.t-av {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--red-dark), var(--surface));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  border: 2px solid rgba(204,0,16,0.25);
+  overflow: hidden; flex-shrink: 0;
+}
+.t-av img { width: 100%; height: 100%; object-fit: cover; }
+.t-name { font-weight: 800; font-size: 0.88rem; }
+.t-role { font-size: 0.7rem; color: var(--gold); font-weight: 700; }
+
+/* ══ OFFER ══ */
+#offer {
+  background: var(--bg);
+  position: relative; overflow: hidden;
+}
+.offer-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 75% at 50% 50%, rgba(204,0,16,0.13) 0%, transparent 70%);
+  pointer-events: none;
+}
+.offer-pattern {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg, transparent, transparent 45px,
+    rgba(204,0,16,0.025) 45px, rgba(204,0,16,0.025) 46px
+  );
+  pointer-events: none;
+}
+.offer-inner {
+  position: relative; z-index: 2;
+  text-align: center; max-width: 620px; margin: 0 auto;
+}
+.offer-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: #111;
+  font-family: var(--font-en);
+  font-size: 0.68rem; font-weight: 900;
+  letter-spacing: 3px; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 3px;
+  margin-bottom: 24px;
+}
+.offer-h {
+  font-weight: 900;
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+  line-height: 1.12; letter-spacing: -1.5px;
+  margin-bottom: 18px;
+}
+.offer-p {
+  font-size: 1rem; color: var(--text-muted);
+  line-height: 1.85; margin-bottom: 36px;
+}
+.offer-p strong { color: var(--text); font-weight: 700; }
+
+.btn-offer {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--red), var(--red-bright));
+  color: #fff;
+  padding: 18px 42px;
+  font-family: var(--font-ar);
+  font-size: 1.1rem; font-weight: 900;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all var(--transition);
+  box-shadow: 0 10px 35px rgba(204,0,16,0.38);
+  position: relative; overflow: hidden;
+}
+.btn-offer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, rgba(255,255,255,0.2) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-offer:hover { transform: translateY(-3px); box-shadow: 0 18px 55px rgba(204,0,16,0.5); }
+.btn-offer:hover::before { opacity: 1; }
+
+.offer-note { margin-top: 16px; font-size: 0.78rem; color: var(--text-muted); }
+
+/* ══ CONTACT ══ */
+#contact { background: var(--section-alt); }
+
+.contact-wrap { max-width: 520px; }
+
+.f-group { margin-bottom: 16px; }
+.f-label {
+  display: block;
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px; letter-spacing: 0.4px;
+}
+.f-input, .f-select {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border-2);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: var(--font-ar);
+  font-size: 0.95rem; padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  appearance: none; -webkit-appearance: none;
+}
+.f-input:focus, .f-select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(204,0,16,0.12);
+}
+.f-input.err, .f-select.err { border-color: #ff3b3b; }
+.f-select option { background: var(--input-bg); color: var(--text); }
+
+.f-submit {
+  width: 100%;
+  background: var(--red); color: #fff;
+  border: none; padding: 16px;
+  font-family: var(--font-ar);
+  font-size: 1.05rem; font-weight: 900;
+  border-radius: 5px; cursor: pointer;
+  transition: all var(--transition);
+  margin-top: 6px;
+}
+.f-submit:hover { background: var(--red-bright); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(204,0,16,0.38); }
+
+.f-ok {
+  display: none; text-align: center;
+  padding: 36px; background: rgba(37,211,102,0.07);
+  border: 1px solid rgba(37,211,102,0.25); border-radius: 8px;
+}
+.f-ok.show { display: block; }
+.f-ok-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.f-ok-text { font-size: 1rem; font-weight: 700; color: #25d366; }
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 44px 28px 120px;
+  text-align: center;
+}
+@media (min-width: 768px) { footer { padding-bottom: 48px; } }
+
+.foot-logo { font-weight: 900; font-size: 1.15rem; margin-bottom: 6px; }
+.foot-sub  { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 22px; }
+.foot-links {
+  display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.foot-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+.foot-links a:hover { color: var(--red); }
+.foot-copy { font-size: 0.7rem; color: var(--text-dim); }
+.foot-copy span { color: var(--red); }
+
+/* ══ FLOATING BUTTONS ══ */
+.floaters {
+  position: fixed;
+  bottom: 22px; left: 0; right: 0;
+  z-index: 900;
+  display: flex; gap: 10px;
+  padding: 0 16px;
+  justify-content: center;
+}
+@media (min-width: 768px) { .floaters { display: none; } }
+
+.fl-btn {
+  flex: 1; max-width: 200px;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 13px 16px;
+  border-radius: 50px;
+  font-family: var(--font-ar);
+  font-size: 0.9rem; font-weight: 900;
+  text-decoration: none;
+  transition: all var(--transition);
+  border: none; cursor: pointer;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+.fl-wa    { background: #25d366; color: #fff; }
+.fl-order { background: var(--red); color: #fff; }
+.fl-wa:hover    { background: #20b858; transform: translateY(-2px); }
+.fl-order:hover { background: var(--red-bright); transform: translateY(-2px); }
+
+/* ══ SCROLL REVEAL ══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- ══ HEADER ══ -->
+<header id="hdr">
+  <a href="#hero" class="logo">
+    الكابتن عمرو كمال
+    <em>Combat Sports Gear</em>
+  </a>
+  <nav>
+    <a href="#products">المنتجات</a>
+    <a href="#portfolio">أعمالنا</a>
+    <a href="#why">لماذا نحن</a>
+    <a href="#contact">تواصل معنا</a>
+    <button class="theme-toggle" id="themeBtn" title="تبديل الثيم">🌙</button>
+    <a href="https://wa.me/XXXXXXXXXXX" class="btn-nav" target="_blank">💬 واتساب</a>
+  </nav>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ تصنيع أطقم رياضية احترافية</div>
+    <div class="hero-label">CAPTAIN AMR KAMAL</div>
+    <h1 class="hero-title">
+      أطقم ملابس<br>
+      <span class="red">رياضات القتال</span><br>
+      <span class="gold">الاحترافية</span>
+    </h1>
+    <p class="hero-desc">
+      نصنع هوية فريقك التي <strong>تعكس القوة والجودة</strong><br>
+      توصيل إلى الخليج والأردن وسائر الدول العربية
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">🥊 ابدأ طلبك الآن</a>
+      <a href="https://wa.me/XXXXXXXXXXX" class="btn-secondary" target="_blank">💬 تواصل عبر واتساب</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-n">500<span>+</span></div>
+        <div class="stat-l">فريق مخدوم</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">10<span>+</span></div>
+        <div class="stat-l">سنوات خبرة</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">15<span>+</span></div>
+        <div class="stat-l">دولة عربية</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80"
+        alt="أطقم ملابس رياضات القتال"
+        loading="eager"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+      >
+      <div class="p-card-img-fallback" style="display:none;height:100%;">🥊</div>
+      <div class="hero-img-badge">
+        <span>★★★★★</span>
+        جودة مضمونة · تسليم في الموعد
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products">
+  <div class="container">
+    <div class="sec-tag reveal">المنتجات</div>
+    <h2 class="sec-h reveal">لكل رياضة <span class="red">طقمها المميز</span></h2>
+    <p class="sec-p reveal">تصميم مخصص بشعارك وألوانك، خامات عالية الجودة، وتسليم في المواعيد المحددة</p>
+
+    <div class="products-grid">
+
+      <!-- Boxing -->
+      <div class="p-card reveal d1">
+        <div class="p-card-glow"></div>
+        <div class="p-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=75"
+            alt="أطقم الملاكمة"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          >
+          <div class="p-card-img-fallback" style="display:none;">🥊</div>
+        </div>
+        <div class="p-card-body">
+          <div class="p-sport">Boxing</div>
+          <h3 class="p-name">أطقم الملاكمة</h3>
+          <p class="p-desc">شورتات وتيشيرتات وجاكيتات بطباعة عالية الجودة تناسب الأندية الاحترافية</p>
+        </div>
+      </div>
+
+      <!-- Kickboxing -->
+      <div class="p-card reveal d2">
+        <div class="p-card-glow"></div>
+        <div class="p-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=400&q=75"
+            alt="أطقم الكيك بوكس"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          >
+          <div class="p-card-img-fallback" style="display:none;">🦵</div>
+        </div>
+        <div class="p-card-body">
+          <div class="p-sport">Kickboxing</div>
+          <h3 class="p-name">أطقم الكيك بوكس</h3>
+          <p class="p-desc">تصاميم ديناميكية تجمع بين المرونة العالية والمظهر الاحترافي</p>
+        </div>
+      </div>
+
+      <!-- Muay Thai -->
+      <div class="p-card reveal d3">
+        <div class="p-card-glow"></div>
+        <div class="p-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=75"
+            alt="أطقم المواي طاي"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          >
+          <div class="p-card-img-fallback" style="display:none;">🏆</div>
+        </div>
+        <div class="p-card-body">
+          <div class="p-sport">Muay Thai</div>
+          <h3 class="p-name">أطقم المواي طاي</h3>
+          <p class="p-desc">شورتات تقليدية وعصرية بأفضل الخامات وأعلى معايير الطباعة</p>
+        </div>
+      </div>
+
+      <!-- Karate -->
+      <div class="p-card reveal d4">
+        <div class="p-card-glow"></div>
+        <div class="p-card-img">
+          <img
+            src="https://images.unsplash.com/photo-1601935111741-ae98b2b230b0?w=400&q=75"
+            alt="أطقم الكاراتيه"
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          >
+          <div class="p-card-img-fallback" style="display:none;">🥋</div>
+        </div>
+        <div class="p-card-body">
+          <div class="p-sport">Karate</div>
+          <h3 class="p-name">أطقم الكاراتيه</h3>
+          <p class="p-desc">كيمونو وبدلات تدريب احترافية للأكاديميات والفرق على مختلف المستويات</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio">
+  <div class="container">
+    <div class="sec-tag reveal">معرض الأعمال</div>
+    <h2 class="sec-h reveal">أعمالنا <span class="red">تتحدث</span> عنّا</h2>
+    <p class="sec-p reveal">نماذج حقيقية لأندية وأكاديميات من الخليج والأردن ومصر</p>
+
+    <div class="gallery-grid">
+      <div class="g-item reveal d1" onclick="openLb(0)">
+        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=75" alt="أطقم ملاكمة" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">🥊</div>
+        <div class="g-overlay"><span>أطقم ملاكمة — الرياض</span></div>
+      </div>
+      <div class="g-item reveal d2" onclick="openLb(1)">
+        <img src="https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?w=400&q=75" alt="أطقم كاراتيه" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">🥋</div>
+        <div class="g-overlay"><span>أطقم كاراتيه — عمّان</span></div>
+      </div>
+      <div class="g-item reveal d3" onclick="openLb(2)">
+        <img src="https://images.unsplash.com/photo-1619466099730-d8ae069abe08?w=400&q=75" alt="أطقم مواي طاي" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">🏆</div>
+        <div class="g-overlay"><span>أطقم مواي طاي — الإمارات</span></div>
+      </div>
+      <div class="g-item reveal d4" onclick="openLb(3)">
+        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=75" alt="أطقم كيك بوكس" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">🦵</div>
+        <div class="g-overlay"><span>أطقم كيك بوكس — الكويت</span></div>
+      </div>
+      <div class="g-item reveal d1" onclick="openLb(4)">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=75" alt="يونيفورم فريق" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">⚡</div>
+        <div class="g-overlay"><span>طقم فريق كامل — الأردن</span></div>
+      </div>
+      <div class="g-item reveal d2" onclick="openLb(5)">
+        <img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=400&q=75" alt="تصميم مخصص" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="g-fallback" style="display:none;">🔥</div>
+        <div class="g-overlay"><span>تصميم مخصص — مصر</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" onclick="closeLb()">
+  <div class="lb-box" onclick="event.stopPropagation()" id="lb-box">
+    <button class="lb-close" onclick="closeLb()">✕</button>
+    <div id="lb-inner"></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ WHY ══ -->
+<section id="why">
+  <div class="container">
+    <div class="sec-tag reveal">لماذا نحن</div>
+    <h2 class="sec-h reveal">الفرق الذي <span class="red">ستشعر به</span></h2>
+    <p class="sec-p reveal">لسنا مجرد مورّد — نحن شريكك في بناء هوية فريقك الاحترافية</p>
+
+    <div class="why-grid">
+      <div class="w-card reveal d1">
+        <span class="w-icon">💎</span>
+        <h3 class="w-title">جودة عالية بسعر منافس</h3>
+        <p class="w-text">خامات ممتازة وألوان ثابتة وطباعة تتحمل التدريب اليومي — بأفضل سعر في السوق</p>
+      </div>
+      <div class="w-card reveal d2">
+        <span class="w-icon">🎨</span>
+        <h3 class="w-title">تصميم مخصص 100%</h3>
+        <p class="w-text">شعارك وألوانك وهويتك على كل قطعة. لا نماذج جاهزة — كل طلب فريد من نوعه</p>
+      </div>
+      <div class="w-card reveal d3">
+        <span class="w-icon">🚚</span>
+        <h3 class="w-title">شحن إلى الخليج والأردن</h3>
+        <p class="w-text">شحن موثوق وسريع إلى جميع دول الخليج والأردن وباقي الدول العربية</p>
+      </div>
+      <div class="w-card reveal d4">
+        <span class="w-icon">🏅</span>
+        <h3 class="w-title">أكثر من 10 سنوات خبرة</h3>
+        <p class="w-text">خبرة حقيقية في السوق، ونفهم احتياجات الأندية والأكاديميات بشكل عميق</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="container">
+    <div class="sec-tag reveal">كيف نعمل</div>
+    <h2 class="sec-h reveal">أربع خطوات بسيطة <span class="red">وانتهينا</span></h2>
+    <p class="sec-p reveal">عملية واضحة ومرنة من أول تواصل حتى وصول الطلب إليك</p>
+
+    <div class="steps-list">
+      <div class="step-row reveal d1">
+        <div class="step-n">١</div>
+        <div class="step-body">
+          <h3 class="step-t">اختر رياضتك</h3>
+          <p class="step-d">أخبرنا بنوع الرياضة وعدد القطع والمقاسات المطلوبة</p>
+        </div>
+      </div>
+      <div class="step-row reveal d2">
+        <div class="step-n">٢</div>
+        <div class="step-body">
+          <h3 class="step-t">أرسل شعارك وألوانك</h3>
+          <p class="step-d">أرسل لنا شعار الفريق أو النادي وألوان الهوية عبر واتساب</p>
+        </div>
+      </div>
+      <div class="step-row reveal d3">
+        <div class="step-n">٣</div>
+        <div class="step-body">
+          <h3 class="step-t">راجع التصميم وعدّل</h3>
+          <p class="step-d">نرسل لك نموذج التصميم قبل الإنتاج — عدّل براحتك حتى تتأكد من رضاك الكامل</p>
+        </div>
+      </div>
+      <div class="step-row reveal d4">
+        <div class="step-n">٤</div>
+        <div class="step-body">
+          <h3 class="step-t">إنتاج وشحن</h3>
+          <p class="step-d">بعد الموافقة نبدأ الإنتاج فوراً ونوصل طلبك في الموعد المحدد</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="sec-tag reveal">آراء العملاء</div>
+    <h2 class="sec-h reveal">عملاؤنا <span class="gold">يتحدثون</span></h2>
+
+    <div class="testi-grid">
+      <div class="t-card reveal d1">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-q">"</div>
+        <p class="t-text">من أفضل التجارب التي مررت بها. الجودة فاقت التوقعات والتسليم كان في الموعد تماماً. الأكاديمية بأكملها راضية عن النتيجة.</p>
+        <div class="t-author">
+          <div class="t-av">
+            <img src="https://api.dicebear.com/7.x/initials/svg?seed=KM&backgroundColor=8a0008&textColor=ffffff" alt="خالد المنصور" onerror="this.parentElement.innerHTML='🥋'">
+          </div>
+          <div>
+            <div class="t-name">أ. خالد المنصور</div>
+            <div class="t-role">مدير أكاديمية — الرياض</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal d2">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-q">"</div>
+        <p class="t-text">طلبنا أطقماً للفريق فوصلت بجودة ممتازة وسعر تنافسي جداً مقارنة بالسوق. بالتأكيد سنكرر التجربة.</p>
+        <div class="t-author">
+          <div class="t-av">
+            <img src="https://api.dicebear.com/7.x/initials/svg?seed=AZ&backgroundColor=8a0008&textColor=ffffff" alt="أحمد الزبيدي" onerror="this.parentElement.innerHTML='🥊'">
+          </div>
+          <div>
+            <div class="t-name">م. أحمد الزبيدي</div>
+            <div class="t-role">مالك نادٍ — عمّان</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="t-card reveal d3">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-q">"</div>
+        <p class="t-text">التصميم جاء بالضبط كما تخيلناه، بل أفضل. التعامل سريع ومحترف والشحن وصل إلى دبي دون أي مشكلة.</p>
+        <div class="t-author">
+          <div class="t-av">
+            <img src="https://api.dicebear.com/7.x/initials/svg?seed=YH&backgroundColor=8a0008&textColor=ffffff" alt="يوسف الحمدان" onerror="this.parentElement.innerHTML='🏆'">
+          </div>
+          <div>
+            <div class="t-name">ك. يوسف الحمدان</div>
+            <div class="t-role">مدرب — دبي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ OFFER ══ -->
+<section id="offer">
+  <div class="offer-glow"></div>
+  <div class="offer-pattern"></div>
+  <div class="offer-inner">
+    <div class="offer-tag reveal">🎁 عرض حصري</div>
+    <h2 class="offer-h reveal">
+      نموذج تصميم<br>
+      <span class="red">مجاني</span> <span class="gold">100%</span>
+    </h2>
+    <p class="offer-p reveal">
+      تواصل معنا الآن واحصل على نموذج تصميم كامل لأطقم فريقك أو ناديك
+      <strong>مجاناً وبدون أي التزام</strong>
+    </p>
+    <a href="https://wa.me/XXXXXXXXXXX" class="btn-offer reveal" target="_blank">
+      💬 احصل على نموذجك المجاني
+    </a>
+    <p class="offer-note reveal">⚡ رد خلال 24 ساعة · بدون أي التزام</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-tag reveal">تواصل معنا</div>
+    <h2 class="sec-h reveal">ابدأ <span class="red">طلبك</span> الآن</h2>
+    <p class="sec-p reveal">أدخل بياناتك وسنتواصل معك في أقرب وقت ممكن</p>
+
+    <div class="contact-wrap reveal">
+      <form id="cform" novalidate>
+        <div class="f-group">
+          <label class="f-label" for="fname">الاسم الكامل *</label>
+          <input class="f-input" type="text" id="fname" placeholder="اسمك الكامل" autocomplete="name">
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fcountry">الدولة *</label>
+          <select class="f-select" id="fcountry">
+            <option value="">اختر دولتك</option>
+            <option>الأردن</option>
+            <option>المملكة العربية السعودية</option>
+            <option>الإمارات العربية المتحدة</option>
+            <option>الكويت</option>
+            <option>البحرين</option>
+            <option>قطر</option>
+            <option>سلطنة عُمان</option>
+            <option>جمهورية مصر العربية</option>
+            <option>دولة أخرى</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fsport">نوع الرياضة *</label>
+          <select class="f-select" id="fsport">
+            <option value="">اختر الرياضة</option>
+            <option>الملاكمة — Boxing</option>
+            <option>الكيك بوكس — Kickboxing</option>
+            <option>المواي طاي — Muay Thai</option>
+            <option>الكاراتيه — Karate</option>
+            <option>أكثر من رياضة</option>
+          </select>
+        </div>
+        <button type="submit" class="f-submit">🥊 أرسل الطلب وابدأ</button>
+      </form>
+      <div class="f-ok" id="fok">
+        <div class="f-ok-icon">✅</div>
+        <div class="f-ok-text">تم استلام طلبك! سنتواصل معك قريباً عبر واتساب</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-logo">الكابتن عمرو كمال</div>
+  <div class="foot-sub">تصنيع أطقم ملابس رياضات القتال الاحترافية للخليج والأردن</div>
+  <div class="foot-links">
+    <a href="#products">المنتجات</a>
+    <a href="#portfolio">أعمالنا</a>
+    <a href="#why">لماذا نحن</a>
+    <a href="#how">كيف نعمل</a>
+    <a href="#contact">تواصل معنا</a>
+  </div>
+  <div class="foot-copy">© 2024 الكابتن عمرو كمال · صُنع بـ<span>❤</span> لرياضة القتال العربية</div>
+</footer>
+
+<!-- ══ FLOATING BUTTONS ══ -->
+<div class="floaters">
+  <a href="https://wa.me/XXXXXXXXXXX" class="fl-btn fl-wa" target="_blank">💬 واتساب</a>
+  <a href="#contact" class="fl-btn fl-order">🥊 اطلب الآن</a>
+</div>
+
+<script>
+/* ── STICKY HEADER ── */
+const hdr = document.getElementById('hdr');
+window.addEventListener('scroll', () => {
+  hdr.classList.toggle('scrolled', scrollY > 60);
+}, { passive: true });
+
+/* ── THEME TOGGLE ── */
+const themeBtn = document.getElementById('themeBtn');
+let isDark = true;
+themeBtn.addEventListener('click', () => {
+  isDark = !isDark;
+  document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.textContent = isDark ? '🌙' : '☀️';
+});
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* ── LIGHTBOX ── */
+const lbSrcs = [
+  { src: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&q=85', label: 'أطقم ملاكمة — الرياض' },
+  { src: 'https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?w=800&q=85', label: 'أطقم كاراتيه — عمّان' },
+  { src: 'https://images.unsplash.com/photo-1619466099730-d8ae069abe08?w=800&q=85', label: 'أطقم مواي طاي — الإمارات' },
+  { src: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=85', label: 'أطقم كيك بوكس — الكويت' },
+  { src: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=85', label: 'طقم فريق كامل — الأردن' },
+  { src: 'https://images.unsplash.com/photo-1517438476312-10d79c077509?w=800&q=85', label: 'تصميم مخصص — مصر' },
+];
+
+function openLb(i) {
+  const item = lbSrcs[i];
+  const inner = document.getElementById('lb-inner');
+  inner.innerHTML = `<img src="${item.src}" alt="${item.label}" style="max-width:100%;max-height:75vh;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="lb-fallback" style="display:none;">🥊</div>`;
+  document.getElementById('lb').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLb() {
+  document.getElementById('lb').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* ── FORM ── */
+document.getElementById('cform').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name    = document.getElementById('fname');
+  const country = document.getElementById('fcountry');
+  const sport   = document.getElementById('fsport');
+  let ok = true;
+
+  [name, country, sport].forEach(f => {
+    f.classList.remove('err');
+    if (!f.value.trim()) {
+      f.classList.add('err');
+      ok = false;
+      f.addEventListener('change', () => f.classList.remove('err'), { once: true });
+    }
+  });
+
+  if (ok) {
+    this.style.display = 'none';
+    document.getElementById('fok').classList.add('show');
+    const msg = `مرحباً، أنا ${name.value} من ${country.value}، أرغب في طلب أطقم ${sport.value}`;
+    setTimeout(() => {
+      window.open(`https://wa.me/XXXXXXXXXXX?text=${encodeURIComponent(msg)}`, '_blank');
+    }, 900);
+  }
+});
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth' }); }
+  });
+});
+
+/* ── HERO ENTRANCE ── */
+window.addEventListener('load', () => {
+  const els = document.querySelectorAll('.hero-badge, .hero-label, .hero-title, .hero-desc, .hero-ctas, .hero-stats');
+  els.forEach((el, i) => {
+    el.style.cssText = 'opacity:0;transform:translateY(22px)';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.75s ease, transform 0.75s ease';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    }, 150 + i * 110);
+  });
+});
+</script>
+</body>
+</html>
